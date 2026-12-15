@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import BrandLogo from '../components/BrandLogo';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -36,7 +37,10 @@ export default function LoginPage() {
   return (
     <div className="login-page login-page--high">
       <div className="login-card">
-        <h1>TutorDesk</h1>
+        <div className="login-brand">
+          <BrandLogo size={36} />
+          <h1>TutorDesk</h1>
+        </div>
         <p className="login-subtitle">Sign in with your email or phone number</p>
 
         {error && <div className="alert alert-error">{error}</div>}

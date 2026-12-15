@@ -60,6 +60,12 @@ a {
   gap: 12px;
 }
 
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .brand {
   font-size: 20px;
   font-weight: 700;
@@ -376,10 +382,22 @@ th {
   box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
 }
 
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
 .login-card h1 {
   color: #2563eb;
   font-size: 26px;
   margin-bottom: 6px;
+}
+
+.login-brand h1 {
+  margin-bottom: 0;
+  line-height: 1.1;
 }
 
 .login-subtitle {

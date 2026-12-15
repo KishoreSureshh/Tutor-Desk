@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import BrandLogo from './BrandLogo';
 
 const MENU_BY_ROLE = {
   OWNER: [
@@ -46,7 +47,10 @@ export default function Layout() {
     <div className="app-shell">
       <header className="topbar">
         <div className="topbar-left">
-          <span className="brand">TutorDesk</span>
+          <div className="brand-lockup">
+            <BrandLogo size={30} />
+            <span className="brand">TutorDesk</span>
+          </div>
           {user?.branchName && <span className="badge badge-blue">{user.branchName}</span>}
         </div>
         <div className="topbar-right">

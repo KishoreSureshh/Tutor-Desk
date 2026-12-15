@@ -1,0 +1,19 @@
+# Backend
+tutordesk-api/target/
+tutordesk-api/uploads/
+tutordesk-api/.settings/
+tutordesk-api/.classpath
+tutordesk-api/.project
+
+# Frontend
+tutordesk-web/node_modules/
+tutordesk-web/dist/
+tutordesk-web/.env
+tutordesk-web/.env.*
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

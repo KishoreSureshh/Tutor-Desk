@@ -34,7 +34,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="login-page">
+    <div className="login-page login-page--high">
       <div className="login-card">
         <h1>TutorDesk</h1>
         <p className="login-subtitle">Sign in with your email or phone number</p>

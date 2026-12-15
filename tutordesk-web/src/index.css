@@ -19,9 +19,26 @@ a {
 
 /* Simple App Layout */
 .app-shell {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+.app-shell::before,
+.login-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('./components/bg.png') center / cover no-repeat;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.login-page.login-page--high::before {
+  opacity: 0.9;
 }
 
 .topbar {
@@ -57,6 +74,8 @@ a {
 }
 
 .app-body {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: 1;
 }
@@ -336,21 +355,25 @@ th {
 
 /* Login Page */
 .login-page {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: #f1f5f9;
 }
 
 .login-card {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 400px;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.96);
   border: 1px solid #e2e8f0;
   border-radius: 10px;
   padding: 28px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
 }
 
 .login-card h1 {

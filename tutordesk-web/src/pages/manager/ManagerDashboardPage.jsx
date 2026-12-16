@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { apiRequest } from '../../api';
+import { useHierarchy } from '../../context/HierarchyContext';
 
 export default function ManagerDashboardPage() {
+  const { config } = useHierarchy();
   const [stats, setStats] = useState(null);
   const [error, setError] = useState('');
 
@@ -15,20 +17,20 @@ export default function ManagerDashboardPage() {
   return (
     <div>
       <div className="page-header">
-        <h1 className="page-title">Manager Dashboard — {stats.branchName}</h1>
+        <h1 className="page-title">{config.level2} Dashboard — {stats.branchName}</h1>
       </div>
 
       <div className="stats-grid">
         <div className="stat-card">
-          <div className="stat-label">Active Students</div>
+          <div className="stat-label">Active {config.memberPlural}</div>
           <div className="stat-value">{stats.activeStudents}</div>
         </div>
         <div className="stat-card">
-          <div className="stat-label">Active Teachers</div>
+          <div className="stat-label">Active {config.level3}s</div>
           <div className="stat-value">{stats.activeTeachers}</div>
         </div>
         <div className="stat-card">
-          <div className="stat-label">Active Batches</div>
+          <div className="stat-label">Active {config.groupPlural}</div>
           <div className="stat-value">{stats.activeBatches}</div>
         </div>
         <div className="stat-card">
@@ -40,16 +42,18 @@ export default function ManagerDashboardPage() {
           <div className="stat-value">₹{Number(stats.currentMonthFeesPending || 0).toFixed(2)}</div>
         </div>
         <div className="stat-card">
-          <div className="stat-label">Pending Teacher Salaries</div>
+          <div className="stat-label">Pending {config.level3} Payroll</div>
           <div className="stat-value">{stats.pendingSalariesCount}</div>
         </div>
       </div>
 
       <div className="card">
-        <h2>Branch Operations Checklist</h2>
+        <h2>{config.unit} Operations & Verification</h2>
         <p>
-          Add students and teachers, organize batches with timetables, mark daily teacher attendance, collect
-          student fees, pay teacher salaries, and submit your monthly branch revenue share to the Owner.
+          Complete your assigned tasks and verify {config.level3} submissions under <strong>Task Checklists</strong>,
+          manage {config.memberPlural.toLowerCase()} and {config.level3.toLowerCase()}s, organize{' '}
+          {config.groupPlural.toLowerCase()}, mark attendance, and submit your monthly {config.unit.toLowerCase()} share
+          to the {config.level1}.
         </p>
       </div>
     </div>

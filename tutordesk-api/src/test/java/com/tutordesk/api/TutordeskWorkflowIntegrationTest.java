@@ -191,6 +191,44 @@ class TutordeskWorkflowIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("VERIFIED"));
 
+        // 8b. Task Checklists: Owner creates -> Lower hierarchy completes -> Higher level verifies
+        JsonNode l3Created = postJson("/api/checklists", ownerToken, """
+                {"checklistGroup":"Daily Audit","title":"Submit attendance log","branchId":%d,"targetRole":"TEACHER"}
+                """.formatted(branchId));
+        long l3TaskId = l3Created.get(0).get("id").asLong();
+
+        JsonNode l2Created = postJson("/api/checklists", ownerToken, """
+                {"checklistGroup":"Monthly Ops","title":"Review unit budget","branchId":%d,"targetRole":"MANAGER"}
+                """.formatted(branchId));
+        long l2TaskId = l2Created.get(0).get("id").asLong();
+
+        mockMvc.perform(patch("/api/checklists/" + l3TaskId + "/complete")
+                        .header("Authorization", "Bearer " + teacherToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"completionNote\":\"Logged for today\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("COMPLETED"));
+
+        mockMvc.perform(patch("/api/checklists/" + l3TaskId + "/verify")
+                        .header("Authorization", "Bearer " + managerToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("VERIFIED"));
+
+        mockMvc.perform(patch("/api/checklists/" + l2TaskId + "/complete")
+                        .header("Authorization", "Bearer " + managerToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("COMPLETED"));
+
+        // Manager cannot self-verify a Level 2 task (403); Owner verifies it
+        mockMvc.perform(patch("/api/checklists/" + l2TaskId + "/verify")
+                        .header("Authorization", "Bearer " + managerToken))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(patch("/api/checklists/" + l2TaskId + "/verify")
+                        .header("Authorization", "Bearer " + ownerToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("VERIFIED"));
+
         // 9. Dashboards respond cleanly for all 3 roles
         mockMvc.perform(get("/api/dashboard/owner").header("Authorization", "Bearer " + ownerToken))
                 .andExpect(status().isOk());

@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useHierarchy } from '../context/HierarchyContext';
 import BrandLogo from '../components/BrandLogo';
 
 export default function LoginPage() {
   const { login } = useAuth();
+  const { config } = useHierarchy();
   const navigate = useNavigate();
 
   const [identifier, setIdentifier] = useState('');
@@ -39,9 +41,9 @@ export default function LoginPage() {
       <div className="login-card">
         <div className="login-brand">
           <BrandLogo size={36} />
-          <h1>TutorDesk</h1>
+          <h1>{config.appName}</h1>
         </div>
-        <p className="login-subtitle">Sign in with your email or phone number</p>
+        <p className="login-subtitle">Adaptive 3-Level Hierarchy Platform — Sign in with email or phone</p>
 
         {error && <div className="alert alert-error">{error}</div>}
 

@@ -1,8 +1,10 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { HierarchyProvider } from './context/HierarchyContext';
 import Layout from './components/Layout';
 import LoginPage from './pages/LoginPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
+import TaskChecklistsPage from './pages/TaskChecklistsPage';
 
 import OwnerDashboardPage from './pages/owner/OwnerDashboardPage';
 import BranchesPage from './pages/owner/BranchesPage';
@@ -56,8 +58,9 @@ function RequireAuth({ children }) {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
+    <HierarchyProvider>
+      <AuthProvider>
+        <BrowserRouter>
         <Routes>
           <Route path="/" element={<HomeRedirect />} />
           <Route path="/login" element={<LoginPage />} />
@@ -85,6 +88,7 @@ export default function App() {
             <Route path="shares" element={<ShareCollectionPage />} />
             <Route path="materials" element={<MaterialsPage />} />
             <Route path="master-tests" element={<MasterTestsPage />} />
+            <Route path="checklists" element={<TaskChecklistsPage />} />
           </Route>
 
           <Route
@@ -103,6 +107,7 @@ export default function App() {
             <Route path="salaries" element={<TeacherSalaryPage />} />
             <Route path="fees" element={<StudentFeesPage />} />
             <Route path="pay-share" element={<PaySharePage />} />
+            <Route path="checklists" element={<TaskChecklistsPage />} />
           </Route>
 
           <Route
@@ -119,11 +124,13 @@ export default function App() {
             <Route path="attendance" element={<StudentAttendancePage />} />
             <Route path="tests" element={<TestsMarksPage />} />
             <Route path="my-attendance" element={<MyAttendancePage />} />
+            <Route path="checklists" element={<TaskChecklistsPage />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
-    </AuthProvider>
+      </AuthProvider>
+    </HierarchyProvider>
   );
 }

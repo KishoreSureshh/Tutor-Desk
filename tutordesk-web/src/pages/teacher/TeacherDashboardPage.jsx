@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { apiRequest } from '../../api';
+import { useHierarchy } from '../../context/HierarchyContext';
 
 export default function TeacherDashboardPage() {
+  const { config } = useHierarchy();
   const [stats, setStats] = useState(null);
   const [error, setError] = useState('');
 
@@ -20,19 +22,19 @@ export default function TeacherDashboardPage() {
 
       <div className="stats-grid">
         <div className="stat-card">
-          <div className="stat-label">Branch</div>
+          <div className="stat-label">{config.unit}</div>
           <div className="stat-value" style={{ fontSize: '20px' }}>{stats.branchName}</div>
         </div>
         <div className="stat-card">
-          <div className="stat-label">Assigned Batches</div>
+          <div className="stat-label">Assigned {config.groupPlural}</div>
           <div className="stat-value">{stats.assignedBatches}</div>
         </div>
         <div className="stat-card">
-          <div className="stat-label">Upcoming Tests</div>
+          <div className="stat-label">Upcoming Assessments</div>
           <div className="stat-value">{stats.totalUpcomingTests}</div>
         </div>
         <div className="stat-card">
-          <div className="stat-label">Today's Classes</div>
+          <div className="stat-label">Today's Schedule</div>
           <div className="stat-value">{(stats.todaySchedule || []).length}</div>
         </div>
       </div>
@@ -44,9 +46,9 @@ export default function TeacherDashboardPage() {
             <thead>
               <tr>
                 <th>Time</th>
-                <th>Batch</th>
-                <th>Subject</th>
-                <th>Class</th>
+                <th>{config.group}</th>
+                <th>{config.track}</th>
+                <th>Level</th>
               </tr>
             </thead>
             <tbody>
@@ -55,11 +57,11 @@ export default function TeacherDashboardPage() {
                   <td>{slot.startTime} - {slot.endTime}</td>
                   <td><strong>{slot.batchName}</strong></td>
                   <td>{slot.subjectName}</td>
-                  <td>Class {slot.classLevel}</td>
+                  <td>Level {slot.classLevel}</td>
                 </tr>
               ))}
               {(stats.todaySchedule || []).length === 0 && (
-                <tr><td colSpan="4">No classes scheduled for today.</td></tr>
+                <tr><td colSpan="4">No sessions scheduled for today.</td></tr>
               )}
             </tbody>
           </table>
